@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KashmirStorz | Strategic Operations Intelligence</title>
+<style>
+:root{--g:#12382b;--g2:#1d5a44;--iv:#f7f1e3;--iv2:#e9dfc6;--au:#b8902f;--rd:#a8342b;--tx:#1d2a24;--mu:#6b7468}
+*{box-sizing:border-box}body{margin:0;font:13px/1.45 'Segoe UI',Arial,sans-serif;background:var(--iv);color:var(--tx)}
+header{background:var(--g);color:var(--iv);padding:9px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--au);flex-wrap:wrap;gap:6px}
+header h1{font:600 17px Georgia,serif;margin:0}header small{color:var(--au);display:block}
+header button,.pre button{background:var(--au);color:var(--g);border:0;border-radius:3px;padding:5px 10px;margin-left:5px;font-weight:700;cursor:pointer}
+.app{display:grid;grid-template-columns:178px 1fr;min-height:calc(100vh - 58px)}
+nav{background:var(--g2);padding:6px 0}nav a{display:flex;gap:8px;align-items:center;padding:11px 12px;color:var(--iv);cursor:pointer;border-left:4px solid transparent;font-size:12px}
+nav a b{background:var(--au);color:var(--g);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none}nav a.on{background:var(--g);border-color:var(--au)}
+main{padding:10px 14px;min-width:0}.tabs{display:flex;gap:2px;border-bottom:2px solid var(--iv2);margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:7px 12px;cursor:pointer;font-weight:600;color:var(--mu)}.tabs button.on{color:var(--g);border-bottom:3px solid var(--au)}
+.row{display:grid;grid-template-columns:285px 1fr;gap:12px;align-items:start}#ctl{position:sticky;top:6px;max-height:calc(100vh - 20px);overflow:auto}
+.panel{background:#fff;border:1px solid var(--iv2);border-radius:6px;padding:10px;margin-bottom:10px}.panel h3{margin:0 0 6px;font:600 14px Georgia,serif;color:var(--g)}
+#ctl h4{margin:10px 0 2px;color:var(--au);font-size:11px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--iv2)}
+.ctl label{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;margin-top:6px}.ctl div{display:flex;gap:6px}.ctl input[type=range]{flex:1;accent-color:var(--g2)}
+.ctl input[type=number]{width:78px;border:1px solid #c9c2ac;border-radius:3px;padding:1px 3px}.ctl select{width:100%;padding:3px}
+.i{font-style:normal;color:var(--au);cursor:help;margin-left:4px}.pre{margin-bottom:8px}.pre button{margin:0 4px 0 0}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}.k{background:#fff;border:1px solid var(--iv2);border-left:4px solid var(--g2);border-radius:5px;padding:7px 9px}
+.k small{display:block;color:var(--mu);font-size:11px}.k b{font:600 18px Georgia,serif;color:var(--g)}.k span{display:block;font-size:11px;color:var(--mu)}.k.r{border-left-color:var(--rd)}.k.r b{color:var(--rd)}.k.a{border-left-color:var(--au)}
+table{border-collapse:collapse;width:100%;font-size:12px}th{background:var(--g);color:var(--iv);text-align:right;padding:4px 6px;font-weight:600}td{padding:3px 6px;text-align:right;border-bottom:1px solid var(--iv2)}th:first-child,td:first-child{text-align:left}
+.ok{color:#1d6b43;font-weight:700}.bad{color:var(--rd);font-weight:700}.v{border-left:4px solid var(--au);background:#fbf6e6;padding:8px 10px;margin:8px 0;border-radius:3px}.v.r{border-color:var(--rd);background:#faeceb}
+.fm{font:12px Consolas,monospace;background:var(--iv);padding:6px;border-radius:3px;margin:5px 0;white-space:pre-wrap}.lg{font-size:11px;margin-bottom:2px}.lg i{display:inline-block;width:10px;height:10px;margin:0 3px 0 10px}
+svg{width:100%;height:auto;display:block}svg text{font-size:10px;fill:#4a5249}.hm td{text-align:center;font-size:11px;padding:4px 2px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:900px){.app,.row,.g2{grid-template-columns:1fr}nav{display:flex;overflow:auto}#ctl{position:static;max-height:none}}
+</style></head><body>
+<header><div><h1>KashmirStorz | Strategic Operations Intelligence</h1><small>Team Golden Green · Basavaprabhu Madake &amp; Suvarnaa K</small></div><div><button onclick="doReset()">↺ Reset</button><button onclick="csv()">⬇ CSV</button></div></header>
+<div class="app"><nav id="nav"></nav><main><div class="tabs" id="tabs"></div><div class="pre" id="pre"></div><div class="row"><div class="panel" id="ctl"></div><div id="view"></div></div></main></div>
+<script>
+/* ===== DATA (case only) ===== */
+const H=[[446,321,827,483],[445,359,902,482],[520,399,955,558],[552,417,1046,570]];
+const PD={meth:0,gAdj:0,sig:12,upl:0,hs:30,hsM:30,sub:0,pSh:15000,pSt:8000,pB:30000,pJ:95000,fib:17000,ysH:31000,ysM:2500,
+open:60,emg:26000,kc:11,sto:4,rule:10,spn:200,ped:0,w0:28,cap:18,pay:21600,otM:3,otC:1700,sbM:250,sbC:2100,hire:9000,rel:7000,hold:300,i0:140,i1:140,lost:8925,
+art:80,dpm:22,kJ:3,kB:1,oB:32,oJ:8,wB:0,wJ:0,wP:50,sD:100};
+/* ===== MATH ===== */
+const Zq=p=>{const q=p<.5?p:1-p,t=Math.sqrt(-2*Math.log(q)),z=t-(2.515517+.802853*t+.010328*t*t)/(1+1.432788*t+.189269*t*t+.001308*t**3);return p<.5?-z:z};
+const phi=z=>Math.exp(-z*z/2)/2.5066283;
+const Phi=z=>{const t=1/(1+.2316419*Math.abs(z)),p=phi(z)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-p:p};
+const Lz=z=>phi(z)-z*(1-Phi(z));
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function meth(m,R,k){const n=R.length,T=R.map(sum);if(m==1)return R[n-1].slice();
+ if(m==2){const g=Math.pow(T[n-1]/T[0],1/(n-1))-1;return R[n-1].map(v=>v*(1+g)**k)}
+ const sh=[0,1,2,3].map(q=>R.reduce((a,r,i)=>a+r[q]/T[i],0)/n),mx=(n-1)/2,my=sum(T)/n;let sxy=0,sxx=0;T.forEach((v,i)=>{sxy+=(i-mx)*(v-my);sxx+=(i-mx)**2});
+ return sh.map(s=>(my+sxy/sxx*(n-1+k-mx))*s)}
+/* ===== KARKHANA DP (inventory grid 20 SE) ===== */
+function kp(S,dq,al){const St=20,ni=71,i0=Math.round(S.i0/St),iE=Math.round(S.i1/St),wl=Math.max(1,S.w0-10),wh=S.w0+14,nw=wh-wl+1,IN=1e18;
+ let cur=new Float64Array(nw*ni).fill(IN);cur[(S.w0-wl)*ni+i0]=0;const bp=[];
+ for(let t=0;t<4;t++){const nx=new Float64Array(nw*ni).fill(IN),b=new Int32Array(nw*ni).fill(-1),[a1,a2]=al(t),d=dq[t];
+  for(let wp=wl;wp<=wh;wp++)for(let i=0;i<ni;i++){const c0=cur[(wp-wl)*ni+i];if(c0>=IN)continue;const I=i*St;
+   for(let W=Math.max(a1,wl);W<=Math.min(a2,wh);W++){const base=c0+(W>wp?S.hire*(W-wp):S.rel*(wp-W))+S.pay*W,cm=(S.cap+S.otM)*W+S.sbM;
+    for(let j=0;j<ni;j++){let p,lost=0;if(j>0)p=j*St-I+d;else{if(I>d)continue;p=d-I}
+     if(p<0)continue;if(p>cm){if(j>0)continue;lost=p-cm;p=cm}
+     const reg=Math.min(p,S.cap*W),ot=Math.min(p-reg,S.otM*W),sb=p-reg-ot,c=base+ot*S.otC+sb*S.sbC+S.hold*j*St+lost*S.lost,k=(W-wl)*ni+j;
+     if(c<nx[k]){nx[k]=c;b[k]=(wp-wl)*ni+i}}}}
+  cur=nx;bp.push(b)}
+ let bk=-1,bc=IN;for(let W=wl;W<=wh;W++){const k=(W-wl)*ni+iE;if(cur[k]<bc){bc=cur[k];bk=k}}
+ if(bk<0)return null;const ks=[];for(let t=3;t>=0;t--){ks[t]=bk;bk=bp[t][bk]}
+ let Wp=S.w0,I=S.i0;const rows=ks.map((k,t)=>{const r=krow(S,t,Wp,Math.floor(k/ni)+wl,I,(k%ni)*St,dq[t]);Wp=r.W;I=r.I;return r});return kfin(rows)}
+function krow(S,t,Wp,W,I,I2,d){let p,lost=0;if(I2>0||I+0>d&&0)p=I2-I+d;else{p=d-I;const cm=(S.cap+S.otM)*W+S.sbM;if(p>cm){lost=p-cm;p=cm}}
+ if(I2>0)p=I2-I+d;const reg=Math.min(p,S.cap*W),ot=Math.min(p-reg,S.otM*W),sb=p-reg-ot,hr=Math.max(0,W-Wp),rl=Math.max(0,Wp-W);
+ return{t,W,hr,rl,reg,ot,sb,p,I:I2,d,lost,util:reg/(S.cap*W||1),pay:S.pay*W,otc:ot*S.otC,sbc:sb*S.sbC,hc:hr*S.hire+rl*S.rel,hd:S.hold*I2,lc:lost*S.lost}}
+function kfin(rows){const t={};['pay','otc','sbc','hc','hd','lc','p','lost','hr','rl','ot','sb'].forEach(k=>t[k]=sum(rows.map(r=>r[k])));t.tot=t.pay+t.otc+t.sbc+t.hc+t.hd+t.lc;return{rows,t}}
+/* ===== SOZNI SCHEDULER (backward, finite capacity) ===== */
+function sz(S,art){const sc=S.sD/100,tot=[12,12,10,8,8,20,50,65,60,50,45,20],pk=[6,7,8,9,10],op=[0,1,2,3,4,5,11];
+ const dist=(ix,T)=>{const s=sum(ix.map(m=>tot[m])),r=ix.map(m=>T*tot[m]/s),f=r.map(Math.floor);let k=T-sum(f);r.map((v,i)=>[v-f[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,k).forEach(x=>f[x[1]]++);const o=Array(12).fill(0);ix.forEach((m,i)=>o[m]=f[i]);return o};
+ const ad=(a,b)=>a.map((v,i)=>v+b[i]);
+ const T=[{n:'Border',D:28,par:S.kB,pr:S.pB,open:S.oB,wip:S.wB,dem:ad(dist(pk,Math.round(210*sc)),dist(op,Math.round(70*sc)))},
+ {n:'Jaal',D:150,par:S.kJ,pr:S.pJ,open:S.oJ,wip:S.wJ,dem:ad(dist(pk,Math.round(60*sc)),dist(op,Math.round(20*sc)))}];
+ const cap=art*S.dpm,fr=Array(12).fill(cap),wd=Array(12).fill(0);
+ T.forEach(x=>{x.c=11000+x.D*300;x.sur=x.pr-x.c;x.arr=99;x.arrN=0;let rem=x.wip*x.D*(1-S.wP/100);const mx=x.wip*x.par*S.dpm;
+  for(let m=0;m<12&&rem>1e-9;m++){const u=Math.min(rem,fr[m],mx);fr[m]-=u;wd[m]+=u;rem-=u;if(rem<=1e-9){x.arr=m+1;x.arrN=x.wip}}
+  x.wipUnf=rem>1e-9;x.w=Array(12).fill(0);x.comp=Array(12).fill(0);x.short=Array(12).fill(0);x.bt=[];
+  let inv=x.open;x.net=x.dem.map((q,t)=>{if(t==x.arr)inv+=x.arrN;const u=Math.min(inv,q);inv-=u;return q-u})});
+ const ord=[...T].sort((a,b)=>b.sur/b.D-a.sur/a.D);
+ for(let t=11;t>=0;t--)ord.forEach(x=>{const n=x.net[t];if(!n)return;let rem=n*x.D,mn=t;const mx=n*x.par*S.dpm;
+  for(let m=t-1;m>=0&&rem>1e-9;m--){const u=Math.min(rem,fr[m],mx);if(u>0){fr[m]-=u;x.w[m]+=u;rem-=u;mn=m}}
+  const done=t>0?n-rem/x.D:0;if(t>0)x.comp[t-1]+=done;x.short[t]=n-done;if(done>1e-9)x.bt.push({t,n:done,s:mn,e:t-1})});
+ let rev=0,hold=0,made=0,lostC=0,bal=0;
+ T.forEach(x=>{let inv=x.open;x.inv=[];x.sold=x.dem.map((d,m)=>d-x.short[m]);
+  for(let m=0;m<12;m++){inv+=(m==x.arr?x.arrN:0)+x.comp[m]-x.sold[m];x.inv.push(inv);hold+=.015*x.c*inv}
+  rev+=sum(x.sold)*x.pr;made+=sum(x.comp);lostC+=sum(x.short)*x.sur;bal+=x.open+x.arrN+sum(x.comp)-sum(x.sold)-x.inv[11]});
+ const days=wd.map((w,m)=>w+T[0].w[m]+T[1].w[m]),shT=sum(T.map(x=>sum(x.short))),dTot=sum(days);
+ const need=sum(T.map(x=>sum(x.net)*x.D));
+ return{T,wd,days,cap,util:days.map(d=>cap?d/cap:0),shT,rev,hold,made,lostC,bal,pay:dTot*300,base:made*11000,dTot,need,
+  contrib:rev-made*11000-dTot*300-hold,ok:shT<1e-6&&!T.some(x=>x.wipUnf),dem:T[0].dem.map((v,i)=>v+T[1].dem[i])}}
+/* ===== SHARED ENGINE ===== */
+function calc(S,lite){const R={},kg=.25;
+ const d=H.map(r=>r.slice());d[3][2]*=1+S.upl/100;const a=1+S.gAdj/100;
+ R.f1=meth(S.meth,d,1).map(v=>v*a);R.f2=meth(S.meth,d,2)[0]*a;R.V=sum(R.f1);R.last=sum(d[3]);
+ R.acc=[0,1,2].map(m=>{const e=[[H.slice(0,2),H[2]],[H.slice(0,3),H[3]]].flatMap(([h,ac])=>meth(m,h,1).map((v,i)=>Math.abs(v-ac[i])/ac[i]));return sum(e)/e.length});
+ R.bt=[0,1,2].map(m=>meth(m,H.slice(0,3),1));
+ /* economics */
+ const fb=kg*S.fib,wv=S.pay/S.cap,cH=fb+kg*S.ysH+wv,cM=fb+kg*S.ysM+wv,pH=cH*(1+S.hsM/100),thr=S.pSh+cH-cM,cB=11000+28*300,cJ=11000+150*300;
+ const vr=[['Plain shawl · machine-spun',cM,S.pSh,fb+kg*S.ysM],['Plain shawl · hand-spun (GI)',cH,pH,fb+kg*S.ysH],['Plain stole · machine-spun',cM/2,S.pSt,(fb+kg*S.ysM)/2],['Plain stole · hand-spun (GI)',cH/2,pH/2,(fb+kg*S.ysH)/2],['Sozni · border',cB,S.pB,cB],['Sozni · jaal',cJ,S.pJ,cJ]]
+ .map(([n,c,p,v])=>({n,c,p,v,sur:p-c,mk:(p-c)/c,mg:(p-c)/p,mc:p-v,cp:c*(1+S.hsM/100)}));
+ const h=S.hs/100,s=S.sub/100,hh=h*(1-s);
+ R.E={fb,wv,cH,cM,pH,thr,cB,cJ,vr,hh,mixD:R.V*hh*(pH-thr),sB:(S.pB-cB)/28,sJ:(S.pJ-cJ)/150,mS:S.pSh-cM,hS:pH-cH};
+ const yarn=R.V*hh*kg,cp1=.8*(1-S.ped/100)+1.25*S.ped/100;
+ R.SP={yarn,need:yarn/cp1,needT:yarn/.8,needP:yarn/1.25,wheels:S.ped/100*S.spn*7000,ok:S.spn>=yarn/cp1,cp1};
+ /* newsvendor */
+ const mu=kg*(R.f1[1]+R.f1[2]+R.f1[3]+R.f2),sg=S.sig/100*mu,Cu=S.emg-S.fib,Co=S.fib*(S.kc+S.sto)/100,CR=Cu/(Cu+Co),z=Zq(CR);
+ const ec=Q=>{const zz=(Q-mu)/sg;return Cu*sg*Lz(zz)+Co*sg*(Lz(zz)+zz)};
+ const Qs=mu+z*sg,buy=Math.max(0,Qs-S.open),Qr=S.open+R.last*kg*(1+S.rule/100),es=sg*Lz(z);
+ R.P={mu,sg,Cu,Co,CR,z,SS:z*sg,Qs,buy,cash:buy*S.fib,es,ex:Qs-mu+es,cost:ec(Qs),Qr,costR:ec(Qr),buyR:Qr-S.open,cashR:(Qr-S.open)*S.fib,pS:1-Phi(z),ec,pSR:1-Phi((Qr-mu)/sg),
+  curve:Array.from({length:41},(_,i)=>{const Q=mu-1.5*sg+i*4.5*sg/40;return[Q,ec(Q)]})};
+ /* karkhana */
+ const dq=R.f1.map(Math.round),wl=Math.max(1,S.w0-10),wh=S.w0+14;
+ const hyb=kp(S,dq,()=>[0,999]);let fix=null,fw=0;
+ for(let W=wl;W<=wh;W++){const r=kp(S,dq,()=>[W,W]);if(r&&(!fix||r.t.tot<fix.t.tot)){fix=r;fw=W}}
+ let Wp=S.w0,I=S.i0;const cr=dq.map((dd,t)=>{const p=dd+(t==3?S.i1-I:0),W=Math.max(1,Math.ceil(p/S.cap)),r=krow(S,t,Wp,W,I,I+p-dd,dd);Wp=W;I=r.I;return r});
+ R.K={hyb,fix,fw,chs:kfin(cr),dq};
+ R.Z=sz(S,S.art);R.Z.minArt=lite?null:(()=>{for(let a=1;a<=400;a++)if(sz(S,a).ok)return a;return null})();
+ /* cost to serve vs disruption (no overlap) */
+ const pl=hyb||fix||R.K.chs,cons=pl.t.p,Z=R.Z;
+ R.C={cts:{'Fibre consumed':cons*kg*S.fib,'Yarn (spinning)':cons*kg*(hh*S.ysH+(1-hh)*S.ysM),'Weaving payroll (guaranteed)':pl.t.pay,'Finished-goods holding (plain)':pl.t.hd,'Sozni base shawls':Z.base,'Embroidery pay':Z.pay,'Sozni holding':Z.hold},
+  dis:{'Fibre shortage premium (expected)':Cu*es,'Fibre excess carrying (expected)':Co*R.P.ex,'Overtime':pl.t.otc,'Subcontracting':pl.t.sbc,'Hire / release':pl.t.hc,'Plain lost-sales surplus':pl.t.lc,'Sozni lost-sales surplus':Z.lostC}};
+ R.C.cs=sum(Object.values(R.C.cts));R.C.ds=sum(Object.values(R.C.dis));R.pl=pl;
+ R.up={proc:R.P.costR-R.P.cost,weave:fix&&hyb?fix.t.tot-hyb.t.tot:0,mix:R.E.mixD};
+ return R}
+/* ===== UI ===== */
+if(typeof document!=='undefined'){
+const $=s=>document.querySelector(s),f0=x=>Math.round(x).toLocaleString('en-IN'),f1=x=>(+x).toFixed(1),pc=x=>(x*100).toFixed(1)+'%',inr=x=>'₹'+f0(x),cr=x=>'₹'+(x/1e7).toFixed(2)+' Cr';
+const COL=['#12382b','#b8902f','#a8342b','#5d8a74','#7a6a4f'],info=t=>t?`<i class="i" title="${t.replace(/"/g,"'")}">ⓘ</i>`:'';
+const box=(t,h,i)=>`<div class="panel"><h3>${t}${info(i)}</h3>${h}</div>`,kpis=a=>'<div class="kp">'+a.map(([l,v,s,c])=>`<div class="k ${c||''}"><small>${l}</small><b>${v}</b><span>${s||''}</span></div>`).join('')+'</div>';
+const tbl=(h,r)=>'<table><tr>'+h.map(x=>`<th>${x}</th>`).join('')+'</tr>'+r.map(a=>'<tr>'+a.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')+'</table>',vd=(t,r)=>`<div class="v ${r?'r':''}"><b>Management verdict:</b> ${t}</div>`,fm=t=>`<div class="fm">${t}</div>`;
+const PF=b=>b?'<span class="ok">PASS</span>':'<span class="bad">FAIL</span>';
+function ch(o){const W=o.w||640,Hh=o.h||240,pl=54,pt=14,pb=28,n=o.x.length,iw=W-pl-10,ih=Hh-pt-pb,bs=o.s.filter(s=>s.t!='l'),ls=o.s.filter(s=>s.t=='l'),f=o.f||f0;let mx=0;
+ for(let i=0;i<n;i++){let a=0,b=0;bs.forEach(s=>{const v=s.d[i]||0;a+=v;b=Math.max(b,v)});mx=Math.max(mx,o.stk?a:b);ls.forEach(s=>mx=Math.max(mx,s.d[i]||0))}
+ mx=mx||1;const u=10**Math.floor(Math.log10(mx)),ym=Math.ceil(mx*1.05/(u/2))*(u/2),y=v=>pt+ih-v/ym*ih,bw=iw/n,ev=Math.ceil(n/12);
+ let g='';for(let k=0;k<=4;k++){const v=ym*k/4;g+=`<line x1="${pl}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#e5ddc6"/><text x="${pl-4}" y="${y(v)+3}" text-anchor="end">${f(v)}</text>`}
+ o.x.forEach((l,i)=>{if(i%ev==0)g+=`<text x="${pl+bw*(i+.5)}" y="${Hh-12}" text-anchor="middle">${l}</text>`});
+ const nb=o.stk?1:bs.length;for(let i=0;i<n;i++){let acc=0;bs.forEach((s,j)=>{const v=s.d[i]||0;if(!v)return;const w=bw*.78/nb,x=pl+bw*i+bw*.11+(o.stk?0:j*w),y0=y(acc+v);g+=`<rect x="${x}" y="${y0}" width="${w}" height="${y(acc)-y0}" fill="${s.c}"><title>${o.x[i]} · ${s.n}: ${f(v)}</title></rect>`;if(o.stk)acc+=v})}
+ ls.forEach(s=>{const p=s.d.map((v,i)=>[pl+bw*(i+.5),y(v||0)]);g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2" ${s.dash?'stroke-dasharray="5 3"':''} points="${p.map(q=>q.join(',')).join(' ')}"/>`;if(n<30)p.forEach((q,i)=>g+=`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="${s.c}"><title>${o.x[i]} · ${s.n}: ${f(s.d[i])}</title></circle>`)});
+ (o.vl||[]).forEach(v=>{const x=pl+bw*(v.i+.5);g+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${pt+ih}" stroke="${v.c||COL[2]}" stroke-dasharray="4 3"/><text x="${x+3}" y="${pt+10+(v.r||0)*11}" fill="${v.c||COL[2]}">${v.l}</text>`});
+ return `<div class="lg">${o.s.map(s=>`<i style="background:${s.c}"></i>${s.n}`).join('')}</div><svg viewBox="0 0 ${W} ${Hh}">${g}</svg>`}
+function heat(rl,cl,get,fmt){let m=0;const V=rl.map(r=>cl.map(c=>get(r,c)));V.forEach(a=>a.forEach(v=>m=Math.max(m,Math.abs(v))));
+ return'<table class="hm"><tr><th>Markup ↓ / Substitution →</th>'+cl.map(c=>`<th>${c}%</th>`).join('')+'</tr>'+V.map((a,i)=>`<tr><td><b>${rl[i]}%</b></td>`+a.map((v,j)=>{const k=Math.min(1,Math.abs(v)/m);return`<td style="background:${v>=0?`rgba(29,90,68,${.12+.7*k})`:`rgba(168,52,43,${.12+.7*k})`};color:${k>.55?'#fff':'#222'}" title="Markup ${rl[i]}%, substitution ${cl[j]}%: ${fmt(v)} per hand-spun SE vs machine-spun">${f0(v)}</td>`}).join('')+'</tr>').join('')+'</table>'}
+const MO=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'],QL=['Q1','Q2','Q3','Q4'];
+let S={...PD},M,BL,cur=0,tb=[0,0,0,0,0],raf=0;
+const ST=[['Demand Intelligence',['Forecast','Accuracy','Demand vs capacity']],['Economic Intelligence · Q1',['Cost & price','Hand vs machine','Sensitivity heatmap','Sozni value']],['Procurement & Risk · Q2',['Newsvendor','Cost curve & stock','Spinning capacity','Cost to serve & disruption']],['Production · Q3 & Q4',['Karkhana plan','Strategy comparison','Sozni schedule','Backward Gantt']],['Decision Intelligence',['Executive dashboard','Scenarios','Checks & assumptions']]];
+const CT=[['—Demand',['meth'],['gAdj','Demand growth adjustment %',-30,30,1,'Shifts all forecasts vs the chosen method'],['sig','Demand uncertainty σ (% of forecast)',2,30,1,'Case: 12% of annual forecast'],['upl','Q3 FY26 stock-out uplift %',0,25,1,'Case says treat recorded sales as demand (0%). Use to test unrecorded lost sales.']],
+['—Mix & prices',['hs','Hand-spun share of plain %',0,100,1,'Baseline 30:70 (case)'],['hsM','Hand-spun markup on allocated cost %',0,100,1,'Illustrative 30% gives ₹17,160'],['sub','Customer substitution to machine-spun %',0,100,1,'Case silent: assumption. Share of hand-spun buyers who switch to machine-spun at ₹15,000.'],['pSh','Machine-spun shawl price ₹',8000,30000,100],['pSt','Plain stole price ₹',4000,15000,50],['pB','Sozni border price ₹',15000,60000,500],['pJ','Sozni jaal price ₹',50000,160000,1000],'—Unit costs',['fib','Fibre ₹/kg',10000,30000,250],['ysH','Hand-spinning ₹/kg yarn',15000,50000,500],['ysM','Machine-spinning ₹/kg yarn',1000,8000,100]],
+['—Fibre newsvendor',['open','Opening stock kg',0,200,5],['emg','Emergency price ₹/kg',18000,40000,250],['kc','Cost of capital %',0,25,.5],['sto','Storage & moth loss %',0,15,.5],['rule','Historical rule uplift %',0,30,1,'Last year usage + x%'],['sig','Demand σ %',2,30,1],'—Spinning',['spn','Hand-spinners available',50,500,5,'ASSUMPTION: the case gives no spinner headcount'],['ped','Spinners on pedal wheels %',0,100,5,'Pedal 6.25 g/day vs 4.0; wheel ₹7,000']],
+['—Karkhana (Exh. 5)',['w0','Weavers on 1 Apr',10,60,1],['cap','Regular SE/weaver/quarter',10,30,1],['pay','Guaranteed pay ₹/qtr',10000,40000,100],['otM','Overtime max SE/weaver',0,8,1],['otC','Overtime ₹/SE',500,4000,50],['sbM','Subcontract max SE/qtr',0,600,10],['sbC','Subcontract ₹/SE',1000,5000,50],['hire','Hire+train ₹',0,30000,500],['rel','Release ₹',0,30000,500],['hold','Holding ₹/SE/qtr',0,1000,10],['i0','Opening inventory SE',0,400,20,'Grid = 20 SE'],['i1','Required closing SE',0,400,20],['lost','Lost-sale penalty ₹/SE',0,20000,100,'Default = machine-spun surplus (assumption)'],'—Sozni (Exh. 6)',['art','Artisans',20,200,1],['dpm','Working days/month',15,26,1],['kJ','Max artisans per jaal shawl',1,10,1,'ASSUMPTION: case says >1 allowed, gives no bound'],['kB','Max artisans per border shawl',1,3,1],['oB','Opening border stock',0,40,1,'ASSUMPTION: 40 split 80:20'],['oJ','Opening jaal stock',0,40,1],['wB','Opening WIP border',0,40,1,'Case silent (0)'],['wJ','Opening WIP jaal',0,40,1],['wP','WIP % complete',0,95,5],['sD','Sozni demand scale %',50,150,5]],
+[ '—Key levers',['gAdj','Demand growth adj %',-30,30,1],['sig','Demand σ %',2,30,1],['hs','Hand-spun share %',0,100,1],['hsM','Hand-spun markup %',0,100,1],['sub','Substitution %',0,100,1],['emg','Emergency fibre ₹/kg',18000,40000,250],['art','Artisans',20,200,1],['w0','Weavers',10,60,1],['sD','Sozni demand %',50,150,5]]];
+const PRE={Base:{},'Demand surge':{gAdj:15,sig:18},Downturn:{gAdj:-12,sig:15},'Full mechanisation':{hs:0},'GI premium':{hsM:70,sub:15},'Tight labour':{w0:24,otM:2,sbM:150}};
+const ev=(M)=>M.K.hyb;
+const V=[[ /* 1 Demand */
+()=>{const lab=[...H.flatMap((_,i)=>QL.map(q=>q+' FY'+(23+i))),...M.f1.map((_,q)=>QL[q]+' FY27'),'Q1 FY28'];
+ return kpis([['FY27 forecast (SE)',f0(M.V),`${pc(M.V/M.last-1)} vs FY26`],['Q3 FY27 peak (SE)',f0(M.f1[2]),'Oct–Dec'],['Q1 FY28 (SE)',f0(M.f2),'for fibre cover'],['Fibre need Jul26–Jun27',f1(M.P.mu)+' kg','0.25 kg/SE','a']])+
+ box('Quarterly demand: history and forecast (SE)',ch({x:lab,stk:1,s:[{n:'History',d:[...H.flat(),0,0,0,0,0],c:COL[0]},{n:'Forecast',d:[...Array(16).fill(0),...M.f1,M.f2],c:COL[1]}]}),'Method: '+['seasonal indices × linear trend of annual totals','last year same quarter','last year × historical CAGR'][S.meth])+
+ fm('Forecast = annual trend (OLS on 4 annual totals) × avg quarterly share\nFY27 = '+f0(M.V)+' SE; Q3 share ≈ '+pc(M.f1[2]/M.V))+vd(`Demand is strongly seasonal (Q3 ≈ ${pc(M.f1[2]/M.V)} of the year). A flat “last year +10%” view understates the peak by ${f0(M.f1[2]-H[3][2]*1.1)} SE versus the Q3 forecast.`)},
+()=>box('Back-test accuracy (MAPE on FY24-25 and FY25-26 quarters)',tbl(['Method','MAPE','Rank'],['Seasonal × trend','Seasonal naive','Naive × CAGR'].map((n,i)=>[n,pc(M.acc[i]),M.acc.filter(a=>a<M.acc[i]).length+1+(i==S.meth?' ◀ selected':'')]))+ch({x:QL.map(q=>q+' FY26'),s:[{n:'Actual',d:H[3],c:COL[0]},...M.bt.map((b,i)=>({n:['Trend','Naive','CAGR'][i],d:b,c:[COL[1],COL[3],COL[4]][i]}))]}),'Each method forecasts a held-out year from earlier years only.')+vd(`Best back-test: <b>${['Seasonal × trend','Seasonal naive','Naive × CAGR'][M.acc.indexOf(Math.min(...M.acc))]}</b> (${pc(Math.min(...M.acc))}). Only 8 test points: treat accuracy as indicative. Q3 FY26 is censored by the December stock-out, so every method is biased low there.`),
+()=>{const rc=S.w0*S.cap,oc=rc+S.w0*S.otM,fc=oc+S.sbM,q=[...M.f1];return box('Demand vs weaving capacity (SE per quarter)',ch({x:QL.map(x=>x+' FY27'),s:[{n:'Demand',d:q,c:COL[1]},{n:'Regular capacity',d:q.map(_=>rc),c:COL[0],t:'l'},{n:'+Overtime',d:q.map(_=>oc),c:COL[3],t:'l',dash:1},{n:'+Subcontract',d:q.map(_=>fc),c:COL[2],t:'l',dash:1}]}))+
+ tbl(['Quarter','Demand','Short vs regular','Short vs full capacity'],q.map((v,i)=>[QL[i],f0(v),f0(Math.max(0,v-rc)),`<span class="${v>fc?'bad':''}">${f0(Math.max(0,v-fc))}</span>`]))+vd(M.f1[2]>fc?`Q3 demand exceeds even full in-quarter capacity (${f0(fc)} SE) by ${f0(M.f1[2]-fc)} SE: pre-building inventory in Q1–Q2 is mandatory, not optional.`:`Q3 needs ${f0(M.f1[2]-rc)} SE above regular capacity; it can be covered through overtime, subcontracting and pre-built stock (see Production).`,M.f1[2]>fc)}],
+[ /* 2 Economics */
+()=>{const E=M.E;return kpis([['Hand-spun shawl cost',inr(E.cH),'fibre 4,250 + yarn 7,750 + weaving 1,200'],['Machine-spun shawl cost',inr(E.cM),'fibre 4,250 + yarn 625 + weaving 1,200'],['Hand-spinning increment',inr(E.cH-E.cM),'per shawl','r']])+
+ box('Six product variants',tbl(['Variant','Allocated cost','Price','Surplus','Markup','Margin','Marginal contrib.','Price @ target markup'],E.vr.map(v=>[v.n,inr(v.c),inr(v.p),`<span class="${v.sur<0?'bad':''}">${inr(v.sur)}</span>`,pc(v.mk),pc(v.mg),inr(v.mc),inr(v.cp)])),'Allocated cost includes guaranteed weaving payroll (₹1,200/SE = 21,600/18). Marginal contribution excludes it for plain items (sunk within committed quarter). Dyeing/finishing excluded as per Exhibit 5 note.')+
+ fm('Markup = (P − C)/C   Margin = (P − C)/P   Cost-plus price = C × (1 + target markup)\nMarginal contribution = P − variable cost (payroll treated as fixed)')+vd('Every list price clears allocated cost; machine-spun plain items carry the largest absolute surplus. “Reasonable profit” is a pricing choice: use the target-markup column as a floor, and test hand-spun with the threshold tab.')},
+()=>{const E=M.E,cm=(a,b)=>ch({x:['Hand-spun','Machine-spun'],w:300,h:170,stk:1,s:[{n:'Fibre',d:[E.fb,E.fb],c:COL[0]},{n:'Yarn',d:[.25*S.ysH,.25*S.ysM],c:COL[1]},{n:'Weaving',d:[E.wv,E.wv],c:COL[3]}]});
+ return kpis([['Hand-spun price',inr(E.pH),`surplus ${inr(E.hS)}`],['Machine-spun price',inr(S.pSh),`surplus ${inr(E.mS)}`],['Opportunity-cost threshold',inr(E.thr),`= ${inr(S.pSh)} + ${inr(E.cH-E.cM)}`,'a'],['Needed markup',pc(E.thr/E.cH-1),'on hand-spun cost','a']])+
+ `<div class="g2">${box('Unit cost build (shawl)',cm())}${box('Surplus per shawl',ch({x:['Hand-spun','Machine-spun'],w:300,h:170,s:[{n:'Surplus',d:[E.hS,E.mS],c:COL[1]}]}))}</div>`+
+ fm(`Threshold P* = P_machine + (C_hand − C_machine) = ${f0(S.pSh)} + ${f0(E.cH-E.cM)} = ${f0(E.thr)}\nΔ vs all-machine = Volume × hand-share × (1−subst.) × (P_hand − P*) = ${f0(M.E.mixD)} ₹`)+
+ vd(E.pH>=E.thr?`Hand-spun at ${inr(E.pH)} clears the ${inr(E.thr)} threshold: it beats machine-spinning by ${cr(E.mixD)} on current volumes, but only while spinner capacity (${M.SP.ok?'sufficient':'insufficient'}) holds.`:`At ${inr(E.pH)} each hand-spun shawl earns ${inr(E.thr-E.pH)} <b>less</b> than the same fibre spun by machine. Keep hand-spun only as a GI/brand line priced ≥ ${inr(E.thr)} (${pc(E.thr/E.cH-1)} markup); full mechanisation is <b>not</b> automatically optimal if the GI premium sustains that price with low substitution. Brand and GI value are not quantified in the case.`,E.pH<E.thr)},
+()=>{const E=M.E,rl=[10,20,30,40,50,60,70,80],cl=[0,10,20,30,40,50,60,70,80,90,100];return box('Premium vs substitution: gain per hand-spun SE versus machine-spun (₹)',heat(rl,cl,(m,s)=>(1-s/100)*(E.cH*(1+m/100)-E.thr),f0),'Δ = (1 − s)(P_hand − P*). Green: hand-spun beats machine-spun. Breakeven markup is '+pc(E.thr/E.cH-1)+' regardless of s; substitution only scales the gain/loss.')+
+ vd(`Substitution never changes the breakeven price; it shrinks the stake. Below ${pc(E.thr/E.cH-1)} markup every hand-spun SE destroys surplus relative to machine-spun; the current ${S.hsM}% setting is ${E.pH>=E.thr?'above':'below'} the line. Customer substitution is a case-silent assumption.`)},
+()=>{const E=M.E;return kpis([['Border surplus / artisan-day',inr(E.sB),`(${f0(S.pB)} − ${f0(E.cB)})/28`],['Jaal surplus / artisan-day',inr(E.sJ),`(${f0(S.pJ)} − ${f0(E.cJ)})/150`],['Border advantage',pc(E.sB/E.sJ-1),'per scarce artisan-day','a']])+box('Surplus per artisan-day',ch({x:['Border','Jaal'],h:190,s:[{n:'₹ / artisan-day',d:[E.sB,E.sJ],c:COL[1]}]}))+vd(`When artisan days bind, border earns ${pc(E.sB/E.sJ-1)} more per day than jaal, so the scheduler gives border priority. Jaal still has the higher absolute surplus per shawl (${inr(S.pJ-E.cJ)} vs ${inr(S.pB-E.cB)}); if capacity is slack, make both.`)}],
+[ /* 3 Procurement */
+()=>{const P=M.P,xs=Array.from({length:41},(_,i)=>P.mu+(i-20)*.15*P.sg),k=x=>(x-P.mu)/P.sg,ix=q=>(q-xs[0])/(xs[1]-xs[0])-.5;
+ return kpis([['Underage Cu',inr(P.Cu)+'/kg','26,000 − 17,000'],['Overage Co',inr(P.Co)+'/kg','17,000 × (11% + 4%)'],['Critical ratio',f1(P.CR*100)+'%',`z = ${P.z.toFixed(3)}`,'a'],['Safety stock',f1(P.SS)+' kg',`σ = ${f1(P.sg)} kg`],['Buy in July',f1(P.buy)+' kg',cr(P.cash),'a'],['P(stock-out)',pc(P.pS),'vs rule '+pc(P.pSR),'r']])+
+ box('Fibre demand distribution and policy',ch({x:xs.map(x=>f0(x)),f:v=>v.toFixed(3),s:[{n:'Demand pdf',d:xs.map(x=>phi(k(x))/P.sg*100),t:'l',c:COL[0]}],vl:[{i:20,l:'μ '+f0(P.mu),c:COL[0]},{i:ix(P.Qs),l:'Q* '+f0(P.Qs),c:COL[1],r:1},{i:ix(P.Qr),l:'Rule '+f0(P.Qr),r:2}]}),'Normal demand, μ = forecast Jul26–Jun27 × 0.25 kg/SE')+
+ fm(`Cu/(Cu+Co) = ${P.Cu}/${P.Cu+P.Co} = ${P.CR.toFixed(4)} → z = ${P.z.toFixed(3)}\nOrder-up-to Q* = μ + zσ = ${f1(P.mu)} + ${f1(P.SS)} = ${f1(P.Qs)} kg\nPurchase = Q* − opening ${S.open} kg = ${f1(P.buy)} kg → ₹${f0(P.cash)}\nE[shortage] = σL(z) = ${f1(P.es)} kg (₹${f0(P.Cu*P.es)})   E[excess] = ${f1(P.ex)} kg (₹${f0(P.Co*P.ex)})`)+
+ vd(`Buy <b>${f1(P.buy)} kg</b> (${cr(P.cash)} cash on delivery). The asymmetry (₹${f0(P.Cu)} vs ₹${f0(P.Co)}) justifies a ${pc(P.SS/P.mu)} buffer over the forecast; the historical rule gives ${f1(P.buyR)} kg with ${pc(P.pSR)} stock-out risk.`)},
+()=>{const P=M.P,mn=P.curve.reduce((a,b)=>b[1]<a[1]?b:a),iq=(q)=>(q-P.curve[0][0])/(P.curve[1][0]-P.curve[0][0])-.5,D=M.f1,u=[D[1],D[2],D[3],M.f2].map(v=>v*.25);let c=P.Qs,lo=P.Qs,hi=P.Qs;const mid=[],l=[],h=[];u.forEach(x=>{c-=x;lo-=x*(1+S.sig/100*2);hi-=x*(1-S.sig/100*2);mid.push(c);l.push(lo);h.push(hi)});
+ return box('Expected total cost vs total fibre available (₹)',ch({x:P.curve.map(x=>f0(x[0])),s:[{n:'Expected shortage+excess cost',d:P.curve.map(x=>x[1]),t:'l',c:COL[0]}],vl:[{i:iq(P.Qs),l:'Optimal',c:COL[1]},{i:iq(P.Qr),l:'10% rule',r:1}]}))+
+ tbl(['Policy','Total fibre (kg)','Purchase (kg)','Cash','P(stock-out)','Expected cost'],[['Newsvendor',f1(P.Qs),f1(P.buy),cr(P.cash),pc(P.pS),inr(P.cost)],['Last year +'+S.rule+'%',f1(P.Qr),f1(P.buyR),cr(P.cashR),pc(P.pSR),inr(P.costR)]])+
+ box('Projected fibre stock (kg, end of quarter, optimal buy)',ch({x:['Q2 FY27','Q3 FY27','Q4 FY27','Q1 FY28'],s:[{n:'Mean',d:mid,t:'l',c:COL[0]},{n:'High demand (+2σ)',d:l,t:'l',c:COL[2],dash:1},{n:'Low demand (−2σ)',d:h,t:'l',c:COL[3],dash:1}]}),'Negative = emergency purchase at ₹'+f0(S.emg))+vd(P.costR>P.cost?`Optimising saves ${inr(P.costR-P.cost)} of expected shortage/excess cost versus the rule, and cuts stock-out probability by ${pc(P.pSR-P.pS)} points.`:`The rule is at least as good under current inputs: it carries ${f1(P.Qr-P.Qs)} kg more than optimal.`,P.costR<P.cost)},
+()=>{const p=M.SP;return kpis([['Hand-spun yarn',f1(p.yarn)+' kg','share×(1−subst.)×V×0.25'],['Traditional spinners needed',f0(p.needT),'0.8 kg/yr each'],['Pedal spinners needed',f0(p.needP),'1.25 kg/yr each'],['Blend needed',f0(p.need),`${S.ped}% pedal`,'a'],['Available (assumed)',f0(S.spn),'case silent',p.ok?'':'r']])+
+ box('Spinners required vs available',ch({x:['Traditional','Pedal','Current blend','Available'],s:[{n:'Spinners',d:[p.needT,p.needP,p.need,S.spn],c:COL[1]}]}))+
+ fm(`Capacity/spinner = output g/day × 200 days: traditional 4.0 → 0.80 kg; pedal 6.25 → 1.25 kg (+56%)\nWheel investment = ${S.ped}% × ${S.spn} × ₹7,000 = ${inr(p.wheels)}`)+vd(p.ok?`Hand-spinning capacity is sufficient at ${S.hs}% share.`:`Hand-spinning is short by ${f0(p.need-S.spn)} spinners. Pedal wheels for all would need ${f0(p.needP)} spinners (wheels ${inr(p.needP*7000)}); otherwise cap the GI share near ${pc(S.spn*p.cp1/(M.V*.25))}.`,!p.ok)},
+()=>{const C=M.C,rows=o=>Object.entries(o).map(([k,v])=>[k,inr(v)]);return kpis([['Known cost to serve',cr(C.cs),'plain + sozni, recurring'],['Cost of disruption',cr(C.ds),'expected premiums & losses','r'],['Disruption / serve',pc(C.ds/C.cs),'']])+
+ `<div class="g2">${box('Cost to serve (known)',tbl(['Item','₹'],[...rows(C.cts),['<b>Total</b>','<b>'+inr(C.cs)+'</b>']]))}${box('Cost of disruption (expected)',tbl(['Item','₹'],[...rows(C.dis),['<b>Total</b>','<b>'+inr(C.ds)+'</b>']]))}</div>`+
+ fm('No double-counting: payroll, fibre, yarn, holding sit only in cost to serve; premiums above the base plan (OT, subcontract, hire/release, emergency fibre, excess carry, lost surplus) sit only in disruption.\nDec-2025 historical stock-out is not valued: the case gives no lost-sales figure.')+vd(`Disruption adds ${pc(C.ds/C.cs)} to the cost of serving. Largest driver: ${Object.entries(C.dis).sort((a,b)=>b[1]-a[1])[0][0]}.`)}],
+[ /* 4 Production */
+()=>{const p=M.pl,K=M.K;if(!p)return vd('No feasible plan inside the worker range.',1);const r=p.rows;return kpis([['Plan cost (variable+payroll)',cr(p.t.tot),K.hyb?'hybrid DP (20-SE grid)':'fallback'],['Peak workforce',Math.max(...r.map(x=>x.W))+'',`start ${S.w0}`],['Overtime + subcontract',f0(p.t.ot+p.t.sb)+' SE'],['Lost sales',f0(p.t.lost)+' SE',p.t.lost>0?'':'none',p.t.lost>0?'r':'']])+
+ box('Production, demand and inventory (SE)',ch({x:QL.map(q=>q+' FY27'),stk:1,s:[{n:'Regular',d:r.map(x=>x.reg),c:COL[0]},{n:'Overtime',d:r.map(x=>x.ot),c:COL[1]},{n:'Subcontract',d:r.map(x=>x.sb),c:COL[2]},{n:'Demand',d:r.map(x=>x.d),t:'l',c:'#444'},{n:'Ending inventory',d:r.map(x=>x.I),t:'l',c:COL[3],dash:1}]}))+
+ tbl(['Qtr','Weavers','Hire','Release','Regular','OT','Subcon','Produce','Demand','End inv.','Utilisation','Cost ₹'],r.map(x=>[QL[x.t],x.W,x.hr,x.rl,f0(x.reg),f0(x.ot),f0(x.sb),f0(x.p),f0(x.d),f0(x.I),pc(x.util),f0(x.pay+x.otc+x.sbc+x.hc+x.hd+x.lc)]))+
+ fm(`Inventory balance: I(t) = I(t−1) + Production − (Demand − Lost). ${f0(S.i0)} + ${f0(p.t.p)} − ${f0(sum(r.map(x=>x.d))-p.t.lost)} = ${f0(r[3].I)}\nPayroll is paid on every weaver whether or not output is needed.`)+
+ vd(`Optimal plan is a hybrid: ${K.hyb?`weavers ${r.map(x=>x.W).join(' → ')}, with pre-built stock reaching ${f0(Math.max(...r.map(x=>x.I)))} SE`:'—'}. DP is exact on a 20-SE inventory grid and integer weavers, so treat as near-optimal, not a proof of global optimality.`)},
+()=>{const K=M.K,rows=[['Fixed workforce'+(K.fix?` (${K.fw})`:''),K.fix],['Chase (no inventory build)',K.chs],['Hybrid (DP)',K.hyb]];return box('Strategy comparison (₹)',tbl(['Strategy','Payroll','Overtime','Subcon','Hire/release','Holding','Lost sales','Total'],rows.map(([n,p])=>p?[n,f0(p.t.pay),f0(p.t.otc),f0(p.t.sbc),f0(p.t.hc),f0(p.t.hd),f0(p.t.lc),'<b>'+f0(p.t.tot)+'</b>']:[n,'infeasible','','','','','','']))+
+ ch({x:rows.map(r=>r[0].split(' (')[0]),stk:1,s:[['Payroll','pay',0],['Overtime','otc',1],['Subcon','sbc',2],['Hire/release','hc',3],['Holding','hd',4],['Lost sales','lc',2]].map(([n,k,c])=>({n,d:rows.map(r=>r[1]?r[1].t[k]:0),c:COL[c]}))}))+
+ vd(K.hyb&&K.fix?`Hybrid beats fixed by ${inr(K.fix.t.tot-K.hyb.t.tot)} and chase by ${inr(K.chs.t.tot-K.hyb.t.tot)}. Chase is penalised by hiring/release friction; pure fixed by overtime/subcontracting and idle payroll.`:'Some strategies are infeasible under current inputs.')},
+()=>{const Z=M.Z,[B,J]=Z.T;return kpis([['Artisan-days needed',f0(Z.dTot),`capacity ${f0(Z.cap*12)}`],['Utilisation',pc(Z.dTot/(Z.cap*12)),'annual','a'],['Shortage (shawls)',f1(Z.shT),Z.ok?'feasible':'INFEASIBLE',Z.ok?'':'r'],['Min artisans (zero shortage)',Z.minArt||'>400',`current ${S.art}`],['Contribution',cr(Z.contrib),'rev − base − pay − holding']])+
+ box('Monthly artisan workload (days) vs capacity',ch({x:MO,stk:1,s:[{n:'WIP',d:Z.wd,c:COL[4]},{n:'Border',d:B.w,c:COL[0]},{n:'Jaal',d:J.w,c:COL[1]},{n:'Capacity',d:Array(12).fill(Z.cap),t:'l',c:COL[2]}]}))+
+ box('Sales, completions and ending inventory (shawls)',ch({x:MO,s:[{n:'Sales',d:Z.dem.map((v,i)=>B.sold[i]+J.sold[i]),c:COL[1]},{n:'Completions',d:B.comp.map((v,i)=>v+J.comp[i]),c:COL[0]},{n:'Inventory',d:B.inv.map((v,i)=>v+J.inv[i]),t:'l',c:COL[3]}]}))+
+ fm(`Annual = ${Z.dem.reduce((a,b)=>a+b)} shawls (peak Oct–Feb ${[6,7,8,9,10].reduce((a,m)=>a+Z.dem[m],0)}); opening stock ${S.oB+S.oJ}; rule: work for month t must finish by end of t−1; jaal lead time ≥ 150/(${S.kJ}×${S.dpm}) = ${(150/(S.kJ*S.dpm)).toFixed(1)} months\nHolding = 1.5%/month × cost × ending finished stock. Inventory balance residual: ${Z.bal.toFixed(6)}`)+
+ vd(Z.ok?`Schedule is feasible with ${S.art} artisans (${pc(Z.dTot/(Z.cap*12))} annual utilisation). Peak load ${pc(Math.max(...Z.util))} in ${MO[Z.util.indexOf(Math.max(...Z.util))]}.`:`INFEASIBLE: ${f1(Z.shT)} shawls cannot be delivered; lost surplus ${cr(Z.lostC)}. Add artisans (need ≥ ${Z.minArt||'>400'}), raise parallel working on jaal, or pre-build earlier. Backward scheduling sacrifices the lower surplus-per-day product first.`,!Z.ok)},
+()=>{const Z=M.Z,b=Z.T.flatMap(x=>x.bt.map(y=>({...y,ty:x.n}))).sort((a,c)=>a.ty==c.ty?a.t-c.t:a.ty<c.ty?-1:1).slice(0,30),w=620,cw=(w-120)/12;
+ let g=MO.map((m,i)=>`<text x="${120+cw*(i+.5)}" y="12" text-anchor="middle">${m}</text><line x1="${120+cw*i}" x2="${120+cw*i}" y1="16" y2="${20+b.length*16}" stroke="#e5ddc6"/>`).join('');
+ b.forEach((x,i)=>g+=`<text x="4" y="${32+i*16}">${x.ty} → sells ${MO[x.t]}</text>`+`<rect x="${120+cw*x.s}" y="${22+i*16}" width="${cw*(x.e-x.s+1)}" height="11" rx="2" fill="${x.ty=='Jaal'?COL[1]:COL[0]}"><title>${x.ty} batch of ${f1(x.n)} for ${MO[x.t]}: ${MO[x.s]}–${MO[x.e]}</title></rect>`);
+ return box('Backward-scheduled batches (latest start, finite capacity)',`<svg viewBox="0 0 ${w} ${40+b.length*16}">${g}</svg>`,'Each bar spans first to last month in which that batch receives artisan-days. Max 30 batches shown.')+vd('Jaal batches start months before their sales month because 150 artisan-days cannot be compressed beyond the parallel-working bound; border batches can start about two months ahead.')}],
+[ /* 5 Decision */
+()=>{const E=M.E,P=M.P,C=M.C,K=M.K,Z=M.Z,B=BL,d=(a,b)=>{const x=a-b;return x==0?'—':(x>0?'+':'')+f0(x)};
+ return kpis([['Hand-spun price',inr(E.pH),`threshold ${inr(E.thr)}`,E.pH<E.thr?'r':''],['Machine-spun price',inr(S.pSh),'shawl'],['Fibre buy',f1(P.buy)+' kg',cr(P.cash),'a'],['Weaving plan',cr(M.pl.t.tot),'hybrid'],['Cost to serve',cr(C.cs),'known'],['Disruption exposure',cr(C.ds),'expected','r']])+
+ box('Baseline (case defaults) vs current scenario',tbl(['Metric','Baseline','Current','Δ'],[['FY27 plain demand (SE)',f0(B.V),f0(M.V),d(M.V,B.V)],['Fibre purchase (kg)',f1(B.P.buy),f1(P.buy),d(P.buy,B.P.buy)],['Fibre cash ₹',f0(B.P.cash),f0(P.cash),d(P.cash,B.P.cash)],['Weaving plan cost ₹',f0(B.pl.t.tot),f0(M.pl.t.tot),d(M.pl.t.tot,B.pl.t.tot)],['Cost to serve ₹',f0(B.C.cs),f0(C.cs),d(C.cs,B.C.cs)],['Disruption exposure ₹',f0(B.C.ds),f0(C.ds),d(C.ds,B.C.ds)],['Sozni shortage (shawls)',f1(B.Z.shT),f1(Z.shT),d(Z.shT,B.Z.shT)]]))+
+ box('Conditional financial upside (separate cost pools, pre-tax, not net profit)',tbl(['Lever','₹','Condition'],[['Newsvendor vs historical rule',f0(M.up.proc),'expected shortage + excess cost, normal demand'],['Hybrid vs best fixed workforce',f0(M.up.weave),'plan costs only; fibre/yarn identical'],['Hand-spun mix vs all machine-spun',f0(M.up.mix),'only if hand-spun price clears threshold'],['<b>Sum</b>','<b>'+f0(sum(Object.values(M.up)))+'</b>','']]))+
+ box('Dynamic recommendations',`<ol>${[E.pH<E.thr?`Pricing: hand-spun at ${inr(E.pH)} is below the ${inr(E.thr)} threshold; reprice GI line ≥ ${inr(E.thr)} or restrict it to demand that will not substitute.`:`Pricing: hand-spun clears the threshold; keep it up to spinner capacity.`,`Fibre: buy ${f1(P.buy)} kg in July (${cr(P.cash)}), holding ${f1(P.SS)} kg safety stock; critical ratio ${pc(P.CR)}.`,`Weaving: ${M.pl.rows.map(x=>x.W).join('/')} weavers by quarter; build inventory to ${f0(Math.max(...M.pl.rows.map(x=>x.I)))} SE ahead of Q3.`,Z.ok?`Embroidery: ${S.art} artisans suffice; prioritise border (₹${f0(E.sB)}/day) over jaal (₹${f0(E.sJ)}/day) under pressure.`:`Embroidery: infeasible; need ≥ ${Z.minArt||'>400'} artisans or more parallel jaal working.`,M.SP.ok?'Spinning: capacity adequate.':`Spinning: ${f0(M.SP.need-S.spn)} spinners short; adopt pedal wheels or cap GI share.`].map(t=>`<li>${t}</li>`).join('')}</ol>`)},
+()=>{const sc=[['Downside',-10,6],['Base',0,0],['Upside',10,0]].map(([n,g,s])=>[n,calc({...S,gAdj:S.gAdj+g,sig:S.sig+s},1)]);return box('Downside / base / upside (±10% demand; downside σ +6 pts)',tbl(['Metric',...sc.map(x=>x[0])],[['Plain demand (SE)',...sc.map(x=>f0(x[1].V))],['Fibre buy (kg)',...sc.map(x=>f1(x[1].P.buy))],['Fibre cash',...sc.map(x=>cr(x[1].P.cash))],['Weaving plan cost',...sc.map(x=>cr(x[1].pl.t.tot))],['Lost plain sales (SE)',...sc.map(x=>f0(x[1].pl.t.lost))],['Cost to serve',...sc.map(x=>cr(x[1].C.cs))],['Disruption exposure',...sc.map(x=>cr(x[1].C.ds))]]))+ch({x:sc.map(x=>x[0]),s:[{n:'Cost to serve ₹ Cr',d:sc.map(x=>x[1].C.cs/1e7),c:COL[0]},{n:'Disruption ₹ Cr',d:sc.map(x=>x[1].C.ds/1e7),c:COL[2]}],f:v=>v.toFixed(2)})+vd('Scenarios re-run the full engine. Sozni is held at the current demand scale; change it in the controls.')},
+()=>{const Z=M.Z,P=M.P,E=M.E,k=M.pl,ck=[['Critical ratio in (0,1)',P.CR>0&&P.CR<1],['Fibre purchase ≥ 0 after opening stock',P.Qs>=S.open],['Karkhana plan found within worker range',!!M.K.hyb],['Plain demand fully served (no lost sales)',k.t.lost<1e-6],['Plain inventory balance',Math.abs(S.i0+k.t.p-sum(k.rows.map(x=>x.d))+k.t.lost-k.rows[3].I)<1e-6],['Closing inventory = requirement',k.rows[3].I==S.i1],['Hand-spinning capacity ≥ need',M.SP.ok],['Sozni schedule feasible',Z.ok],['Sozni inventory balance',Math.abs(Z.bal)<1e-6],['Sozni inventory never negative',Z.T.every(x=>x.inv.every(v=>v>-1e-6))],['All prices ≥ allocated cost',E.vr.every(v=>v.sur>=0)],['Hand-spun price ≥ opportunity-cost threshold',E.pH>=E.thr],['Sozni artisan utilisation ≤ 100%',Z.dTot<=Z.cap*12]];
+ const as=[['Case data','Exhibits 1–6, embedded; sales treated as demand'],['A1','Hand/machine spinning cost excludes dyeing, finishing (case says same under all plans)'],['A2','Newsvendor: order-up-to total incl. 60 kg opening stock; σ = 12% of Jul26–Jun27 forecast'],['A3','Last-year rule = FY26 usage × (1+10%) as purchase'],['A4','Hired weavers productive for the full quarter (case silent)'],['A5','Plain karkhana DP on 20-SE inventory grid; lost sales penalised at ₹'+f0(S.lost)+'/SE'],['A6','Sozni: opening 40 split 32/8 border/jaal; WIP 0; jaal max '+S.kJ+' parallel artisans; monthly demand split pro-rata inside peak/off-peak'],['A7','Spinner headcount ('+S.spn+') and substitution rate are assumptions; pedal spinners keep ₹31,000/kg'],['A8','No net/economic profit claimed: overheads, dyeing, finishing, showroom costs not in case']];
+ return box('Feasibility checks',tbl(['Check','Result'],ck.map(c=>[c[0],PF(c[1])])))+box('Assumptions register',tbl(['Ref','Assumption'],as))}]];
+function csv(){const r=[['Metric','Value'],['FY27 plain demand SE',M.V],['Hand-spun cost',M.E.cH],['Machine-spun cost',M.E.cM],['Threshold',M.E.thr],['Fibre buy kg',M.P.buy],['Fibre cash',M.P.cash],['Weaving plan cost',M.pl.t.tot],['Cost to serve',M.C.cs],['Disruption',M.C.ds],['Sozni shortage',M.Z.shT],['Sozni min artisans',M.Z.minArt],...Object.entries(S)];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.map(x=>x.join(',')).join('\n')],{type:'text/csv'}));a.download='kashmirstorz_scenario.csv';a.click()}
+function draw(){M=calc(S);$('#view').innerHTML=V[cur][tb[cur]]()}
+function later(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+function panel(){$('#ctl').innerHTML=CT[cur].map(c=>{if(typeof c=='string')return`<h4>${c.slice(1)}</h4>`;if(c[0]=='meth')return`<div class="ctl"><label>Forecast method</label><select id="meth">${['Seasonal × linear trend','Seasonal naive','Naive × CAGR'].map((m,j)=>`<option value="${j}" ${S.meth==j?'selected':''}>${m}</option>`).join('')}</select></div>`;
+ const[k,l,mn,mx,sp,i]=c;return`<div class="ctl"><label>${l}${info(i)}</label><div><input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${sp}" value="${S[k]}"><input type="number" data-k="${k}" min="${mn}" max="${mx}" step="${sp}" value="${S[k]}"></div></div>`}).join('')}
+function nav(){$('#nav').innerHTML=ST.map((s,i)=>`<a class="${i==cur?'on':''}" onclick="go(${i})"><b>${i+1}</b>${s[0]}</a>`).join('');$('#tabs').innerHTML=ST[cur][1].map((t,i)=>`<button class="${i==tb[cur]?'on':''}" onclick="tab(${i})">${t}</button>`).join('');
+ $('#pre').innerHTML='Scenario presets: '+Object.keys(PRE).map(k=>`<button onclick="preset('${k}')">${k}</button>`).join('')}
+window.go=i=>{cur=i;nav();panel();draw()};window.tab=i=>{tb[cur]=i;nav();draw()};window.preset=k=>{S={...PD,...PRE[k]};panel();draw()};window.doReset=()=>{S={...PD};panel();draw()};window.csv=csv;
+$('#ctl').addEventListener('input',e=>{const t=e.target;if(t.id=='meth')S.meth=+t.value;else if(t.dataset.k){S[t.dataset.k]=+t.value;t.parentNode.querySelectorAll('input').forEach(x=>x.value=t.value)}later()});
+BL=calc(PD);nav();panel();draw()}
+</script></body></html>
